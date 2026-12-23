@@ -1386,7 +1386,8 @@
           return raw('/auth/v1/token?grant_type=password', { method: 'POST', json: { email: email, password: password } }).then(function (r) { save(toSession(r.body)); return this.session(); }.bind(this));
         },
         signUp: function (email, password) {
-          return raw('/auth/v1/signup', { method: 'POST', json: { email: email, password: password } }).then(function (r) {
+          var redirect = window.location.origin + window.location.pathname;
+          return raw('/auth/v1/signup?redirect_to=' + encodeURIComponent(redirect), { method: 'POST', json: { email: email, password: password } }).then(function (r) {
             if (r.body && r.body.access_token) { save(toSession(r.body)); return { session: this.session() }; }
             return { session: null, needsConfirm: true };
           }.bind(this));
@@ -1396,7 +1397,10 @@
           save(null);
           return t ? raw('/auth/v1/logout', { method: 'POST' }, t).catch(function () {}) : Promise.resolve();
         },
-        recover: function (email) { return raw('/auth/v1/recover', { method: 'POST', json: { email: email } }); },
+        recover: function (email) {
+          var redirect = window.location.origin + window.location.pathname;
+          return raw('/auth/v1/recover?redirect_to=' + encodeURIComponent(redirect), { method: 'POST', json: { email: email } });
+        },
         setPassword: function (pw) { return authed('/auth/v1/user', { method: 'PUT', json: { password: pw } }); },
         fromHash: function (hash) {
           var h = String(hash || '').replace(/^#/, '');
