@@ -252,6 +252,19 @@
     .form-grid { display: grid; gap: 1rem; }
     @media (min-width: 40em) { .form-grid--2 { grid-template-columns: 1fr 1fr; } }
     .field { display: grid; gap: 0.25rem; min-width: 0; align-content: start; }
+    .password-field { position: relative; display: flex; align-items: center; }
+    .password-field .input { padding-right: 3.25rem; }
+    .password-toggle {
+      position: absolute; right: 0.35rem; top: 50%; transform: translateY(-50%);
+      display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem;
+      padding: 0; border: 0; border-radius: 999px; background: transparent;
+      color: var(--muted); cursor: pointer;
+    }
+    .password-toggle:hover { background: var(--paper); color: var(--ink); }
+    .password-toggle svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .password-toggle .eye-off { display: none; }
+    .password-toggle[aria-pressed="true"] .eye { display: none; }
+    .password-toggle[aria-pressed="true"] .eye-off { display: block; }
     .hint { color: var(--muted); font-size: 0.85rem; }
     .error { color: var(--danger); font-size: 0.875rem; font-weight: 600; }
     .section-title { font-family: var(--font-serif); font-size: 1.15rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
@@ -1136,7 +1149,7 @@
           <p>Signed in as <strong id="s-email"></strong></p>
           <div class="field" style="max-width: 18rem">
             <label class="label" for="s-newpw">New password</label>
-            <input class="input" id="s-newpw" type="password" autocomplete="new-password">
+            <div class="password-field"><input class="input" id="s-newpw" type="password" autocomplete="new-password"><button class="password-toggle" type="button" data-toggle-password aria-label="Show password" aria-pressed="false"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.5 10.5 0 0 0 4-.8"/></svg></button></div>
           </div>
           <div><button class="btn btn--small" type="button" id="s-changepw">Change password</button></div>
           <p class="hint" id="s-pw-msg" role="status" hidden></p>
@@ -1173,7 +1186,7 @@
       <div class="dialog__body">
         <div class="field">
           <label class="label" for="pw-new">New password</label>
-          <input class="input" id="pw-new" type="password" autocomplete="new-password">
+          <div class="password-field"><input class="input" id="pw-new" type="password" autocomplete="new-password"><button class="password-toggle" type="button" data-toggle-password aria-label="Show password" aria-pressed="false"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.5 10.5 0 0 0 4-.8"/></svg></button></div>
           <p class="error" id="pw-err" role="alert" hidden></p>
         </div>
       </div>
@@ -2102,7 +2115,7 @@
       g.innerHTML = '<div class="gate__card"><form id="auth-form" novalidate><h2>' + title + '</h2>' +
         (mode === 'up' ? '<div class="field"><label class="label" for="a-name">What should friends call you?</label><input class="input" id="a-name" type="text" maxlength="40" autocomplete="nickname"></div>' : '') +
         '<div class="field"><label class="label" for="a-email">Email</label><input class="input" id="a-email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false"></div>' +
-        (mode === 'forgot' ? '' : '<div class="field"><label class="label" for="a-pass">Password</label><input class="input" id="a-pass" type="password" autocomplete="' + (mode === 'up' ? 'new-password' : 'current-password') + '"></div>') +
+        (mode === 'forgot' ? '' : '<div class="field"><label class="label" for="a-pass">Password</label><div class="password-field"><input class="input" id="a-pass" type="password" autocomplete="' + (mode === 'up' ? 'new-password' : 'current-password') + '"><button class="password-toggle" type="button" data-toggle-password aria-label="Show password" aria-pressed="false"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.5 10.5 0 0 0 4-.8"/></svg></button></div></div>') +
         '<p class="error" id="auth-err" role="alert" hidden></p><p class="hint" id="auth-ok" role="status" hidden></p>' +
         '<button class="btn btn--solid" type="submit" id="auth-submit">' + label + '</button>' +
         '<div class="gate__links">' +
@@ -2618,6 +2631,19 @@
     /* ================================================================
        Page events
        ================================================================ */
+    document.addEventListener('click', function (e) {
+      var toggle = e.target.closest('[data-toggle-password]');
+      if (!toggle) return;
+      var wrap = toggle.closest('.password-field');
+      var input = wrap && wrap.querySelector('input');
+      if (!input) return;
+      var reveal = input.type === 'password';
+      input.type = reveal ? 'text' : 'password';
+      toggle.setAttribute('aria-pressed', String(reveal));
+      toggle.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
+      input.focus();
+    });
+
     $('#add-btn').addEventListener('click', function () { openForm(null); });
     $('#reader-close').addEventListener('click', function () { readerDlg.close(); });
     $('#reader-edit').addEventListener('click', function () { var id = this.dataset.id; readerDlg.close(); openForm(id); });
